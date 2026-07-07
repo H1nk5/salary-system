@@ -1,0 +1,28 @@
+appId: com.salary.management
+productName: 工资管理系统
+directories:
+  output: release
+files:
+  - dist/**/*
+  - electron/**/*
+  - package.json
+extraResources:
+  - from: ../backend
+    to: backend
+    filter:
+      - "**/*"
+      - "!node_modules/.cache/**"
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: electron/icon.png
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  shortcutName: 工资管理系统
+  installerIcon: electron/icon.png
+  uninstallerIcon: electron/icon.png
+  installerHeaderIcon: electron/icon.png
